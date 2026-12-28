@@ -1,7 +1,7 @@
 import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
 import QRCode from "qrcode";
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type MouseEvent, type ReactNode } from "react";
-import { DINNER, LANGS, MANTRAS, PHONE_DISPLAY, PLACE, fmtTime, gcalUrl } from "./data";
+import { EVENTS, FIRST, LANGS, MANTRAS, PHONE_DISPLAY, PLACE, fmtTime, gcalUrl } from "./data";
 import { useI18n } from "./i18n";
 import { musicSnapshot, startMusic, stopMusic, subscribeMusic } from "./music";
 import { burst, chime, hearts, shower, vibrate } from "./fx";
@@ -181,10 +181,10 @@ const PETALS = Array.from({ length: 14 }, (_, i) => ({ left: `${(i * 37) % 100}%
 function useCountdown() {
   const [now, setNow] = useState(Date.now());
   useEffect(() => { const i = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(i); }, []);
-  let s = Math.max(0, Math.floor((DINNER.start.getTime() - now) / 1000));
+  let s = Math.max(0, Math.floor((FIRST.getTime() - now) / 1000));
   const D = Math.floor(s / 86400); s %= 86400;
   const H = Math.floor(s / 3600); s %= 3600;
-  return { done: DINNER.start.getTime() <= now, D, H, M: Math.floor(s / 60), S: s % 60 };
+  return { done: FIRST.getTime() <= now, D, H, M: Math.floor(s / 60), S: s % 60 };
 }
 
 function Flip({ v }: { v: string }) {
@@ -245,13 +245,19 @@ function Hero() {
         <p className="mt-2 text-xs text-muted">✿ {t("tapNames")} ✿</p>
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1, duration: 1 }}>
           <Divider />
-          <p className="font-display text-xl text-gold">{t("dinner")}</p>
-          <div className="mx-auto mt-3 grid max-w-md grid-cols-[1fr_auto_1fr] items-center">
+          <div className="mx-auto grid max-w-md grid-cols-[1fr_auto_1fr] items-center">
             <p className="border-y border-line py-2 text-sm text-ink">{t("sat")}</p>
             <p className="font-display px-5 text-[clamp(3.6rem,14vw,5rem)] leading-none text-rose">{d(23)}</p>
-            <p className="border-y border-line py-2 text-sm text-ink">{fmtTime(DINNER.h, DINNER.m, lang)}</p>
+            <p className="border-y border-line py-2 text-sm text-ink">{t("month")}</p>
           </div>
-          <p className="mt-2 text-ink">{t("month")}</p>
+          <div className="mx-auto mt-6 grid max-w-md grid-cols-2 divide-x divide-line">
+            {EVENTS.map((ev) => (
+              <div key={ev.key} className="px-2">
+                <p className="font-display text-lg text-gold sm:text-xl">{t(ev.key)}</p>
+                <p className="text-sm text-ink">{fmtTime(ev.h, ev.m, lang)}</p>
+              </div>
+            ))}
+          </div>
           <p className="mt-6 text-muted">{p(PLACE.short)}</p>
         </motion.div>
 
@@ -363,25 +369,30 @@ function Gallery() {
   );
 }
 
-/* ---------------- the dinner ---------------- */
-function Dinner() {
+/* ---------------- dinner & raas garba ---------------- */
+function Events() {
   const { t, p, lang } = useI18n();
   return (
-    <section id="dinner" className="bandhani relative py-20">
+    <section id="events" className="bandhani relative py-20">
       <div aria-hidden className="bandhani-strip absolute inset-x-0 top-0" />
       <div aria-hidden className="bandhani-strip absolute inset-x-0 bottom-0" />
-      <div className="gutter mx-auto max-w-3xl">
-        <Title kicker={t("sat")} title={t("dinner")} />
-        <Reveal className="double-gold relative mx-auto max-w-xl rounded-[28px] bg-white/90 px-6 py-12 text-center sm:px-12">
-          <Rangoli className="top-4 left-4" /><Rangoli className="top-4 right-4 -scale-x-100" />
-          <Rangoli className="bottom-4 left-4 -scale-y-100" /><Rangoli className="right-4 bottom-4 -scale-100" />
-          <Art name="namaste" className="h-16 w-16 text-rose-soft" />
-          <p className="font-display mt-4 text-[clamp(1.9rem,8vw,2.8rem)] leading-tight font-medium text-rose">{fmtTime(DINNER.h, DINNER.m, lang)}</p>
-          <p className="mx-auto mt-3 max-w-xs text-gold">{t("dinnerDate")}</p>
-          <p className="mt-4 text-muted">{t("dinnerNote")}</p>
-          <a href={gcalUrl(`${t("dinner")} · ${t("groom")} & ${t("bride")}`, DINNER.start, DINNER.mins, PLACE.loc, p(PLACE.short))} target="_blank" rel="noopener"
-            className="btn btn-line mt-7">+ {t("addCal")}</a>
-        </Reveal>
+      <div className="gutter mx-auto max-w-4xl">
+        <Title kicker={t("sat")} title={t("eventsTitle")} />
+        <p className="-mt-2 mb-8 text-center text-gold">{t("dayFull")}</p>
+        <div className="grid gap-6 md:grid-cols-2">
+          {EVENTS.map((ev, i) => (
+            <Reveal key={ev.key} delay={i * 0.12} className="double-gold relative rounded-[28px] bg-white/90 px-6 py-12 text-center">
+              <Rangoli className="top-4 left-4" /><Rangoli className="top-4 right-4 -scale-x-100" />
+              <Rangoli className="bottom-4 left-4 -scale-y-100" /><Rangoli className="right-4 bottom-4 -scale-100" />
+              <Art name={ev.art} className="h-16 w-16 text-rose-soft" />
+              <p className="font-display mt-4 text-2xl font-medium text-ink">{t(ev.key)}</p>
+              <p className="font-display mt-1 text-[clamp(1.7rem,7vw,2.3rem)] leading-tight font-medium text-rose">{fmtTime(ev.h, ev.m, lang)}</p>
+              <p className="mx-auto mt-3 max-w-[17rem] text-muted">{t(ev.note)}</p>
+              <a href={gcalUrl(`${t(ev.key)} · ${t("groom")} & ${t("bride")}`, ev.start, ev.mins, PLACE.loc, p(PLACE.short))} target="_blank" rel="noopener"
+                className="btn btn-line mt-6">+ {t("addCal")}</a>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -470,7 +481,7 @@ export function Site() {
         <Hero />
         <Invitation />
         <Gallery />
-        <Dinner />
+        <Events />
         <Venue />
       </main>
       <Footer />

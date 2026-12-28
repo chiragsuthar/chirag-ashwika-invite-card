@@ -14,10 +14,16 @@ export const toDigits = (v: string | number, l: Lang) =>
 
 export const PHONE_DISPLAY = "92659 81003";
 
-/* The one event on this card: dinner on Saturday 23 January 2027, 7:00 PM IST. */
-export const DINNER = { h: 19, m: 0, mins: 120, start: new Date(Date.UTC(2027, 0, 23, 13, 30)) };
+/* Both events are on Saturday 23 January 2027 (times in IST). */
+const ist = (h: number, m: number) => new Date(Date.UTC(2027, 0, 23, h, m) - 330 * 60000);
+export const EVENTS = [
+  { key: "dinner", note: "dinnerNote", art: "namaste", h: 19, m: 0, mins: 120, start: ist(19, 0) },
+  { key: "garba", note: "garbaNote", art: "dhol", h: 21, m: 30, mins: 150, start: ist(21, 30) },
+] as const;
+/* The countdown runs to the first event. */
+export const FIRST = EVENTS[0].start;
 
-/* Where the dinner is. This is the only place to change the venue. */
+/* Where both events are. This is the only place to change the venue. */
 export const PLACE: { name: Tri; addr: Tri; short: Tri; loc: string; maps: string } = {
   name: ["ભગવતી ફાર્મ", "भगवती फार्म", "Bhagwati Farm"],
   addr: ["ત્રાગડ, અમદાવાદ", "त्रागड, अहमदाबाद", "Tragad, Ahmedabad"],
@@ -73,18 +79,21 @@ export const T = {
   mobile: ["મો.", "मो.", "Mobile"],
   tabDays: ["{n} દિવસ બાકી · ચિરાગ ♥ આશ્વિકા", "{n} दिन बाकी · चिराग ♥ आश्विका", "{n} days to go · Chirag ♥ Ashwika"],
 
-  gateSub: ["ભોજન સમારંભમાં આપને સહપરિવાર ભાવભર્યું આમંત્રણ", "भोजन समारोह में आपको सपरिवार भावभरा आमंत्रण", "You and your family are warmly invited to dinner"],
-  countDone: ["ભોજન સમારંભમાં આપનું સ્વાગત છે!", "भोजन समारोह में आपका स्वागत है!", "Dinner is served. Welcome!"],
-  countLabel: ["ભોજન સમારંભને બાકી", "भोजन समारोह में बाकी", "Until we dine together"],
+  gateSub: ["ભોજન સમારંભ અને રાસ ગરબામાં આપને સહપરિવાર આમંત્રણ", "भोजन समारोह और रास गरबा में आपको सपरिवार आमंत्रण", "You and your family are warmly invited to dinner and Raas Garba"],
+  countDone: ["અમારા આંગણે આપનું સ્વાગત છે!", "हमारे आँगन में आपका स्वागत है!", "The celebration is here. Welcome!"],
+  countLabel: ["શુભ પ્રસંગને બાકી", "शुभ अवसर में बाकी", "Until we celebrate together"],
   dear: ["સ્નેહી સોસાયટી મિત્રો,", "प्रिय सोसाइटी के मित्रो,", "Dear society friends,"],
   p2: [
-    "નિર્ધારેલ છે. આ શુભ પ્રસંગની ખુશીમાં સંવત ૨૦૮૩ ના પોષ વદ – ૧, તા. ૨૩-૦૧-૨૦૨૭, શનિવારે સાંજે ૭:૦૦ કલાકે ભોજન સમારંભ રાખેલ છે. તો આપ સહપરિવાર પધારી, નવદંપતીને શુભ આશિષ આપી, અમારી સાથે ભોજન લેશો તેવી ભાવભરી વિનંતી.",
-    "होने जा रहा है। इस शुभ अवसर की खुशी में संवत २०८३ पौष वद १, दिनांक २३-०१-२०२७, शनिवार को शाम ७:०० बजे भोजन समारोह रखा गया है। आप सपरिवार पधारकर नवदंपति को शुभाशीष दें और हमारे साथ भोजन करें, यही भावभरा निवेदन है।",
-    "To celebrate, we are hosting a dinner on Saturday, 23 January 2027 at 7:00 PM (Vikram Samvat 2083, Posh Vad 1). Please join us with your family, bless the couple and share a happy meal with us.",
+    "નિર્ધારેલ છે. આ શુભ પ્રસંગની ખુશીમાં સંવત ૨૦૮૩ ના પોષ વદ – ૧, તા. ૨૩-૦૧-૨૦૨૭, શનિવારે સાંજે ૭:૦૦ કલાકે ભોજન સમારંભ અને રાત્રે ૯:૩૦ કલાકે રાસ ગરબા રાખેલ છે. તો આપ સહપરિવાર પધારી, નવદંપતીને શુભ આશિષ આપી, અમારી સાથે ભોજન લેશો અને ગરબે ઘૂમશો તેવી ભાવભરી વિનંતી.",
+    "होने जा रहा है। इस शुभ अवसर की खुशी में संवत २०८३ पौष वद १, दिनांक २३-०१-२०२७, शनिवार को शाम ७:०० बजे भोजन समारोह और रात ९:३० बजे रास गरबा रखा गया है। आप सपरिवार पधारकर नवदंपति को शुभाशीष दें, हमारे साथ भोजन करें और गरबा खेलें, यही भावभरा निवेदन है।",
+    "To celebrate, we are hosting dinner at 7:00 PM and Raas Garba at 9:30 PM on Saturday, 23 January 2027 (Vikram Samvat 2083, Posh Vad 1). Please join us with your family, bless the couple, share a happy meal and dance the garba with us.",
   ],
   dinner: ["ભોજન સમારંભ", "भोजन समारोह", "Dinner"],
   dinnerNote: ["સૌ સાથે મળીને પ્રેમભર્યું ભોજન.", "सब मिलकर प्रेम भरा भोजन।", "Good food, good company and your blessings."],
-  dinnerDate: ["સંવત ૨૦૮૩, પોષ વદ ૧ · શનિવાર, ૨૩-૦૧-૨૦૨૭", "संवत २०८३, पौष वद १ · शनिवार, २३-०१-२०२७", "Vikram Samvat 2083, Posh Vad 1 · Saturday, 23 January 2027"],
+  dayFull: ["સંવત ૨૦૮૩, પોષ વદ ૧ · શનિવાર, ૨૩-૦૧-૨૦૨૭", "संवत २०८३, पौष वद १ · शनिवार, २३-०१-२०२७", "Vikram Samvat 2083, Posh Vad 1 · Saturday, 23 January 2027"],
+  garba: ["રાસ ગરબા", "रास गरबा", "Raas Garba"],
+  garbaNote: ["ઢોલના તાલે રાસ-ગરબાની રમઝટ.", "ढोल की ताल पर रास-गरबा की धूम।", "Dandiya and garba to the beat of the dhol."],
+  eventsTitle: ["ભોજન અને રાસ ગરબા", "भोजन और रास गरबा", "Dinner & Raas Garba"],
   welcome: ["", "स्वागत है", "Welcome"],
   galleryKicker: ["અમારી ઝલક", "हमारी झलक", "A little glimpse"],
   galleryTitle: ["સાથે સાથે", "साथ साथ", "Together"],
@@ -94,7 +103,7 @@ export const T = {
   sat: ["શનિવાર", "शनिवार", "Saturday"],
   addrKicker: ["સરનામું", "पता", "Address"],
   addrTitle: ["રસ્તો શોધો", "रास्ता खोजिए", "Find your way"],
-  venueLabel: ["ભોજન સમારંભ સ્થળ", "भोजन समारोह स्थल", "Dinner venue"],
+  venueLabel: ["પ્રસંગ સ્થળ", "समारोह स्थल", "The venue"],
   scanHint: ["ફોનથી QR સ્કેન કરો અને રસ્તો મેળવો", "फ़ोन से QR स्कैन कीजिए और रास्ता पाइए", "Scan the QR with your phone for directions"],
 } as const satisfies Record<string, Tri>;
 

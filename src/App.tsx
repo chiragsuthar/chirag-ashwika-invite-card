@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import Lenis from "lenis";
 import { useI18n } from "./i18n";
-import { DINNER } from "./data";
+import { FIRST } from "./data";
 import { Site } from "./Site";
 
 export default function App() {
@@ -17,7 +17,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const days = Math.ceil((DINNER.start.getTime() - Date.now()) / 86400000);
+    const days = Math.ceil((FIRST.getTime() - Date.now()) / 86400000);
     document.title = days > 0 ? t("tabDays").replace("{n}", d(days)) : "Chirag ♥ Ashwika";
   }, [lang]); // eslint-disable-line react-hooks/exhaustive-deps
 

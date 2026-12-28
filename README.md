@@ -1,6 +1,6 @@
-# Chirag ♥ Ashwika — Dinner invitation
+# Chirag ♥ Ashwika — Dinner & Raas Garba invitation
 
-One-event invite for society friends: dinner on Saturday, 23 January 2027, 7:00 PM. Same design as the main wedding site.
+Invite for society friends: dinner (7:00 PM) and Raas Garba (9:30 PM) on Saturday, 23 January 2027. Same design as the main wedding site.
 
 - ગુજરાતી · हिंदी · English
 - The venue lives in `PLACE` in `src/data.ts`; also update `index.html`, which feeds the WhatsApp preview.
