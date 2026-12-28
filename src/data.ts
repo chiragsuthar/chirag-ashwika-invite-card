@@ -25,11 +25,11 @@ export const FIRST = EVENTS[0].start;
 
 /* Where both events are. This is the only place to change the venue. */
 export const PLACE: { name: Tri; addr: Tri; short: Tri; loc: string; maps: string } = {
-  name: ["ભગવતી ફાર્મ", "भगवती फार्म", "Bhagwati Farm"],
+  name: ["ભગવતી પાર્ટી પ્લોટ", "भगवती पार्टी प्लॉट", "Bhagwati Party Plot"],
   addr: ["ત્રાગડ, અમદાવાદ", "त्रागड, अहमदाबाद", "Tragad, Ahmedabad"],
-  short: ["ભગવતી ફાર્મ, ત્રાગડ, અમદાવાદ", "भगवती फार्म, त्रागड, अहमदाबाद", "Bhagwati Farm, Tragad, Ahmedabad"],
+  short: ["ભગવતી પાર્ટી પ્લોટ, ત્રાગડ, અમદાવાદ", "भगवती पार्टी प्लॉट, त्रागड, अहमदाबाद", "Bhagwati Party Plot, Tragad, Ahmedabad"],
   loc: "Bhagwati Farm Tragad, 4HF6+VPQ, Tragad, Ahmedabad",
-  // The plus code makes Google Maps open this farm directly, not the nearby "Bhagwati 54 Box Cricket farm".
+  // Google Maps lists this place as "Bhagwati Farm Tragad", so loc and maps must keep that name to open it directly.
   maps: "https://www.google.com/maps/search/?api=1&query=Bhagwati+Farm+Tragad%2C+4HF6%2BVPQ%2C+Tragad%2C+Ahmedabad",
 };
 
