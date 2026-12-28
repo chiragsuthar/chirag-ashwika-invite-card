@@ -19,15 +19,12 @@ export const DINNER = { h: 19, m: 0, mins: 120, start: new Date(Date.UTC(2027, 0
 
 /* Where the dinner is. This is the only place to change the venue. */
 export const PLACE: { name: Tri; addr: Tri; short: Tri; loc: string; maps: string } = {
-  name: ["શિખર લેન્ડમાર્ક", "शिखर लैंडमार्क", "Shikhar Landmark"],
-  addr: [
-    "ભગવતી ફાર્મ નજીક, અપોલો ઈન્ટરનેશનલ સ્કૂલની બાજુમાં, ત્રાગડ, અમદાવાદ, ગુજરાત – ૩૮૨૪૭૦",
-    "भगवती फार्म के पास, अपोलो इंटरनेशनल स्कूल के बगल में, त्रागड, अहमदाबाद, गुजरात – ३८२४७०",
-    "Near Bhagwati Farm, beside Apollo International School, Tragad, Ahmedabad, Gujarat – 382470",
-  ],
-  short: ["શિખર લેન્ડમાર્ક, ત્રાગડ, અમદાવાદ", "शिखर लैंडमार्क, त्रागड, अहमदाबाद", "Shikhar Landmark, Tragad, Ahmedabad"],
-  loc: "Shikhar Landmark, Tragad, Ahmedabad, Gujarat 382470",
-  maps: "https://www.google.com/maps/search/?api=1&query=Shikhar+Landmark%2C+Tragad%2C+Ahmedabad%2C+Gujarat+382470",
+  name: ["ભગવતી ફાર્મ", "भगवती फार्म", "Bhagwati Farm"],
+  addr: ["ત્રાગડ, અમદાવાદ", "त्रागड, अहमदाबाद", "Tragad, Ahmedabad"],
+  short: ["ભગવતી ફાર્મ, ત્રાગડ, અમદાવાદ", "भगवती फार्म, त्रागड, अहमदाबाद", "Bhagwati Farm, Tragad, Ahmedabad"],
+  loc: "Bhagwati Farm Tragad, 4HF6+VPQ, Tragad, Ahmedabad",
+  // The plus code makes Google Maps open this farm directly, not the nearby "Bhagwati 54 Box Cricket farm".
+  maps: "https://www.google.com/maps/search/?api=1&query=Bhagwati+Farm+Tragad%2C+4HF6%2BVPQ%2C+Tragad%2C+Ahmedabad",
 };
 
 export const T = {
